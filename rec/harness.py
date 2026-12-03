@@ -44,14 +44,14 @@ def route_all(route):
     return route.abort()
 
 
-def open_game(p, lang='tr', seen_all=True, settings=None):
-    b = p.chromium.launch(args=['--force-color-profile=srgb'])
-    ctx = b.new_context(viewport={'width': 480, 'height': 854}, device_scale_factor=2.25, locale='tr-TR', has_touch=False)
+def open_game(p, lang='tr', seen_all=True, settings=None, vw=480, vh=854, dpr=2.25):
+    b = p.chromium.launch(executable_path=os.environ.get('KAB_CHROME') or None, args=['--force-color-profile=srgb'])
+    ctx = b.new_context(viewport={'width': vw, 'height': vh}, device_scale_factor=dpr, locale='tr-TR', has_touch=False)
     ctx.route('**/*', route_all)
     st = dict(SETTINGS, lang=lang)
     if settings: st.update(settings)
     if seen_all:
-        st['seen'] = {k: 1 for k in ['rally', 'press', 'market', 'stack', 'budget', 'parliament', 'debate', 'gala', 'summit', 'bus', 'dodge', 'frame', 'poster', 'trend', 'delegate']}
+        st['seen'] = {k: 1 for k in ['rally', 'press', 'market', 'stack', 'budget', 'parliament', 'debate', 'gala', 'summit', 'bus', 'dodge', 'frame', 'poster', 'trend', 'delegate', 'konvoy', 'dinner', 'prompter', 'teleprompter']}
         st['seen'].update({'coach': 1})
     ctx.add_init_script(f"try{{localStorage.setItem('cbs_settings_v1', {json.dumps(json.dumps(st))});}}catch(e){{}}")
     page = ctx.new_page()

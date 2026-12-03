@@ -21,3 +21,5 @@ rec/edit/test_gfx/
 !kit/img/icon-512.png
 __pycache__/
 *.log
+rec/v3/
+rec/edit/gfx/k1*/
